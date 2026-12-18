@@ -43,3 +43,5 @@ next-env.d.ts
 
 #folders
 /project_informations
+.ui_upgrade.md
+.upgradeplan.md
