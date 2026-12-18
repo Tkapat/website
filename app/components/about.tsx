@@ -1,41 +1,49 @@
 "use client";
-import { useState, useEffect } from "react";
+
+import { useState } from "react";
+import { ubuntu } from "@/app/fonts";
 import { IoClose } from "react-icons/io5";
-import { ubuntu,ubuntulight } from "@/app/fonts";
 
+const About = ({ show, close }: { show: boolean; close: () => void }) => {
+  const [closing, setClosing] = useState(false);
 
-export default function About({ show, close }: { show: boolean; close: () => void }) {
-    const [disp, setDisp] = useState(show);
+  if (!show) return null;
 
-    useEffect(() => {
-        setDisp(show);
-    }, [show]);
-    const [closing, setClosing] = useState(false);
-    if (!disp) return null;
+  const handleClose = () => {
+    setClosing(true);
+    window.setTimeout(() => {
+      setClosing(false);
+      close();
+    }, 450);
+  };
 
-    return (
-        <div className={` fixed  top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[9999] flex flex-col justify-center items-center  w-[40rem] h-[25rem] rounded-2xl bg-white/10 backdrop-blur-2xl p-10  
-        ${closing ? "animate-popclose" : "animate-pop"}`} style={{ borderRadius: '1.5rem', borderWidth: '1px', borderColor: '#807F7F' }}>
-            <div className={`${ubuntu.className} text-[3rem] text-[#FFAE0B] mb-2`} >About Me</div>
-            <div className="mt-5 mb-10">
-                <p className={` text-white  leading-relaxed`}>
-                    I&apos;m Tirthadeep Kapat, a Computer Science and Engineering student with a deep interest in space technology and software development.
-                    I work with website and app development, and I&apos;ve got hands-on experience in C, Python, TypeScript, Next.js, and React Native.
-                    Outside of code, I love creating hyper-realistic sketches—it&apos;s my way of blending logic with imagination.
-                    I&apos;m someone who genuinely admires the universe and stays thankful for life, always curious about what&apos;s out there and what&apos;s next.
-                </p>
-            </div>
-            <div>
-                <button onClick={() => {
-                    setClosing(true);
-                    setTimeout(() => {
-                        close();
-                        setClosing(false);
-                    }, 500);
-                }
-                }
-                    className="axnbutton"><IoClose size={20} /></button>
-            </div>
-        </div>
-    );
-}
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="about-title"
+      className={`${
+        closing ? "animate-popclose" : "animate-pop"
+      } fixed left-1/2 top-1/2 z-[9999] flex max-h-[85dvh] w-[min(40rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center overflow-y-auto rounded-[1.5rem] border border-[#807F7F] bg-white/10 p-8 backdrop-blur-2xl sm:p-10`}
+    >
+      <div id="about-title" className={`${ubuntu.className} mb-2 text-[2.2rem] text-[#FFAE0B] sm:text-[3rem]`}>
+        About Me
+      </div>
+      <div className="mb-8 mt-4">
+        <p className="leading-relaxed text-white">
+          I&apos;m Tirthadeep Kapat, a Computer Science and Engineering student with a deep interest in
+          space technology and software development. I work with website and app development, and I&apos;ve
+          got hands-on experience in C, Python, TypeScript, Next.js and React Native. Outside of code, I
+          love creating hyper-realistic sketches — it&apos;s my way of blending logic with imagination.
+          I&apos;m someone who genuinely admires the universe and stays thankful for life, always curious
+          about what&apos;s out there and what&apos;s next.
+        </p>
+      </div>
+      <button onClick={handleClose} className="axnbutton" aria-label="Close about dialog">
+        <IoClose size={20} />
+      </button>
+    </div>
+  );
+};
+
+export default About;

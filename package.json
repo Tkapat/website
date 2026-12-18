@@ -1,5 +1,5 @@
 {
-  "name": "inpheonyx",
+  "name": "infinityx",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -13,8 +13,8 @@
     "clsx": "^2.1.1",
     "framer-motion": "^12.23.26",
     "gsap": "^3.14.2",
-    "gsap-trial": "^3.13.0",
     "next": "16.1.1",
+    "ogl": "^1.0.11",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-icons": "^5.5.0",

@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored ReactBits WebGL components (shader source, not app code).
+    "app/components/reactbits/**",
   ]),
 ]);
 
