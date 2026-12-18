@@ -10,7 +10,7 @@ import SpotlightCard from "@/app/components/SpotlightCard";
 export const metadata: Metadata = {
   title: "Publications",
   description:
-    "Research and publications by Tirthadeep Kapat, including DeepSafe-Triage: multi-task deep learning for clinical triage and response safety.",
+    "Research and publications by Tirthadeep Kapat, including Physics Behind Flight Beyond Earth and DeepSafe-Triage: multi-task deep learning for clinical triage and response safety.",
 };
 
 export default function PublicationsPage() {
@@ -26,7 +26,7 @@ export default function PublicationsPage() {
         <header className="mt-12">
           <h1 className={`${casko.className} text-[2rem] text-white sm:text-[2.8rem]`}>Publications</h1>
           <p className={`${poiret.className} mt-3 max-w-2xl text-[15px] text-white/65 sm:text-[17px]`}>
-            Work that asks whether AI-generated medical advice is safe to act on.
+            Research spanning clinical AI safety, spaceflight physics and interplanetary exploration.
           </p>
         </header>
 
@@ -39,9 +39,11 @@ export default function PublicationsPage() {
                   className="glass-lite hover-lift group block rounded-[16px] p-5 transition-colors hover:border-[#FFAE0B]/35 sm:p-6"
                 >
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className={`${instrument.className} rounded-full border border-[#FFAE0B]/40 bg-[#FFAE0B]/10 px-3 py-1 text-[9px] uppercase tracking-[0.18em] text-[#FFAE0B]`}>
-                      {publication.year}
-                    </span>
+                    {publication.year && (
+                      <span className={`${instrument.className} rounded-full border border-[#FFAE0B]/40 bg-[#FFAE0B]/10 px-3 py-1 text-[9px] uppercase tracking-[0.18em] text-[#FFAE0B]`}>
+                        {publication.year}
+                      </span>
+                    )}
                     <span className={`${instrument.className} text-[10px] uppercase tracking-[0.16em] text-white/45`}>
                       Book chapter
                     </span>

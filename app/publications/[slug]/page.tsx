@@ -74,7 +74,9 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
         <header className="mt-10">
           <div className="flex flex-wrap items-center gap-3">
             <span className={`${instrument.className} rounded-full border border-[#FFAE0B]/40 bg-[#FFAE0B]/10 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-[#FFAE0B]`}>
-              <ShinyText>Book chapter · {publication.year}</ShinyText>
+              <ShinyText>
+                {publication.year ? `Book chapter · ${publication.year}` : "Book chapter"}
+              </ShinyText>
             </span>
           </div>
           <SplitTitle className={`${casko.className} mt-5 text-[1.7rem] leading-tight text-white sm:text-[2.4rem]`}>
